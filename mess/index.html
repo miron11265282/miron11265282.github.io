@@ -1,137 +1,94 @@
 <!DOCTYPE html>
-<html lang="ru" data-l="ru" data-theme="light">
+<html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>miron1126mess — свой мессенджер в стиле Metro</title>
-<meta name="description" content="Мессенджер miron1126mess: чаты, группы, каналы, лента, голосовые, стикеры и звонки. Windows, Mac, Android и iPhone.">
-<meta property="og:title" content="miron1126mess — мессенджер в стиле Metro">
-<meta property="og:description" content="Чаты, группы, каналы, голосовые, стикеры и звонки. Windows, Mac, Android, iPhone.">
+<title>miron1126mess: свой мессенджер</title>
+<meta name="description" content="miron1126mess: чаты, группы, каналы, лента, голосовые, стикеры и звонки. Windows, Mac, Android и iPhone.">
+<meta property="og:title" content="miron1126mess: свой мессенджер">
+<meta property="og:description" content="miron1126mess: чаты, группы, каналы, лента, голосовые, стикеры и звонки. Windows, Mac, Android и iPhone.">
 <meta property="og:image" content="https://miron11265282.github.io/mess/img/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1aa0e0">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mess.css">
-<script>(function(){var d=document.documentElement,l=localStorage.getItem('ms_l')||((navigator.language||'ru').slice(0,2)==='ru'?'ru':'en'),t=localStorage.getItem('ms_t')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');d.dataset.l=l;d.lang=l;d.dataset.theme=t})()</script>
+<meta name="theme-color" content="#E7E9EC">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="f/fonts.css">
+<style>
+:root{--bg:#E7E9EC;--ink:#15171B;--soft:#5F6670;--line:#C9CDD3;--hot:#F2700C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Golos Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.name{position:fixed;left:0;right:0;bottom:-0.12em;z-index:0;font:800 clamp(70px,15.6vw,300px)/1 Unbounded,sans-serif;letter-spacing:-.055em;color:#D5D8DD;white-space:nowrap;text-align:center;pointer-events:none;transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
+body.deep .name{opacity:0;transform:translateY(20%)}
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:linear-gradient(var(--bg) 60%,transparent);display:flex;align-items:center;gap:22px;padding:20px clamp(20px,4vw,56px)}
+header b{font:800 18px Unbounded;letter-spacing:-.02em}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+header nav a{text-decoration:none;color:var(--soft)}header nav a:hover{color:var(--ink)}
+main{position:relative;z-index:2}
+.ch{min-height:100vh;display:flex;align-items:center;padding:0 clamp(20px,6vw,96px)}
+.tx{max-width:430px}
+.ch h1{font:800 clamp(38px,4.6vw,64px)/1.02 Unbounded;letter-spacing:-.04em;margin:0 0 20px}
+.ch h2{font:800 clamp(34px,4vw,54px)/1.02 Unbounded;letter-spacing:-.04em;margin:0 0 14px}
+.ch p{margin:0 0 14px;color:#2E333A;font-size:18px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 24px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.facts b{display:block;color:var(--ink);font:500 22px Unbounded;letter-spacing:-.03em}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-block;padding:13px 22px;border-radius:999px;font:600 16px "Golos Text";text-decoration:none;border:1.5px solid var(--ink);transition:background .15s,color .15s}
+.b.dark{background:var(--ink);color:#fff}.b:hover{background:var(--ink);color:#fff}.b.dark:hover{background:var(--hot);border-color:var(--hot)}
+.b:focus-visible,header a:focus-visible,.rail button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.hint{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:15px;margin-top:26px}
+.hint i{width:22px;height:34px;border:1.5px solid var(--soft);border-radius:12px;position:relative}
+.hint i:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--soft);animation:wheel 1.8s infinite}
+@keyframes wheel{60%{transform:translateY(8px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hint i:after{animation:none}}
+.rail{position:fixed;right:clamp(16px,3vw,44px);top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:4px;opacity:0;transition:opacity .4s;pointer-events:none}
+body.deep .rail{opacity:1;pointer-events:auto}
+body.zoom .rail{opacity:0;pointer-events:none}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:14px;color:var(--soft);padding:4px 0}
+.rail button:after{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;transition:background .2s,transform .2s}
+.rail button.on{color:var(--ink)}.rail button.on:after{background:var(--hot);border-color:var(--hot);transform:scale(1.3)}
+.end{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(20px,6vw,96px)}
+.end h2{font:800 clamp(38px,4.8vw,70px)/1.02 Unbounded;letter-spacing:-.05em;margin:0 0 26px;max-width:600px}
+.end .row{display:flex;flex-wrap:wrap;gap:10px}
+footer{position:relative;z-index:2;padding:26px clamp(20px,6vw,96px) 40px;color:var(--soft);font-size:14px}
+@media (max-width:820px){
+ header nav{display:none}
+ .ch{align-items:flex-end;padding-bottom:6vh}
+ .tx{background:linear-gradient(transparent,rgba(231,233,236,.92) 30px);padding-top:30px;max-width:none}
+ .facts{display:none}
+ .ch h2{font-size:30px;margin-bottom:8px}
+ .rail{display:none}
+ .ch p{font-size:16px}
+}
+.nogl .name{position:static;display:block;color:#cfd3d8}
+.fb{display:none;width:100%;border-radius:14px;margin-bottom:18px}
+.nogl .fb{display:block}.nogl #gl,.nogl .rail{display:none}
+.ver{font-size:14px!important;color:var(--soft)!important;min-height:1.4em;margin:-4px 0 6px!important}
+.keys{position:fixed;left:clamp(20px,6vw,96px);bottom:22px;z-index:4;font-size:13px;color:var(--soft);display:flex;gap:8px;align-items:center}
+.keys kbd{font:500 12px "Golos Text";border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:#f4f5f7;color:var(--ink)}
+@media (max-width:820px){.keys{display:none}}
+
+.endp{max-width:560px;color:#2E333A;font-size:18px;margin:-8px 0 24px}
+.ch .tx h1{font-size:clamp(28px,3.6vw,52px)}</style>
 </head>
 <body>
-<header class="top">
- <div class="wrap topin">
-  <a class="brand" href="#"><img src="img/icon.svg" alt="" width="34" height="34"><span>miron1126mess</span></a>
-  <div class="tools">
-   <button class="rb" id="theme" aria-label="theme"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-   <button class="rb txt" id="lang"><span class="ru">EN</span><span class="en">RU</span></button>
-  </div>
- </div>
- <nav class="wrap pivot" id="pivot">
-  <a href="#all" class="on"><span class="ru">все</span><span class="en">all</span></a>
-  <a href="#chat"><span class="ru">попробовать</span><span class="en">try it</span></a>
-  <a href="#feat"><span class="ru">возможности</span><span class="en">features</span></a>
-  <a href="#call"><span class="ru">звонки</span><span class="en">calls</span></a>
-  <a href="#get"><span class="ru">скачать</span><span class="en">download</span></a>
- </nav>
-</header>
-
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="name" aria-hidden="true">mess</div>
+<header><b><a href="https://miron11265282.github.io/" style="text-decoration:none">miron1126mess</a></b><nav><a href="classic.html#chat">Попробовать</a><a href="classic.html#call">Звонки</a><a href="https://github.com/miron11265282/miron1126mess">GitHub</a><a href="https://miron11265282.github.io/">Все проекты</a></nav></header>
+<div class="rail" id="rail"><button data-k="1" data-go="1">Чаты</button><button data-k="2" data-go="2">Звонки</button><button data-k="3" data-go="3">Каналы</button><button data-k="4" data-go="4">Компьютер</button></div><div class="keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> листают разделы</div>
 <main>
-<section class="hero" id="all">
- <div class="wrap heroin">
-  <div>
-   <h1><span class="ru">свой<br>мессенджер</span><span class="en">a messenger<br>of my own</span></h1>
-   <p class="lead"><span class="ru">Сообщения, звонки, группы, каналы и лента в чистом интерфейсе в духе Metro: крупные заголовки, плоские плитки и ничего лишнего.</span><span class="en">Messages, calls, groups, channels and a feed in a clean Metro-style UI: big headings, flat tiles and nothing extra.</span></p>
-   <div class="btns">
-    <a class="mb" href="#get"><span class="ru">Скачать</span><span class="en">Download</span></a>
-    <a class="mb ghost" href="#chat"><span class="ru">Написать Фоне</span><span class="en">Chat with Fonya</span> →</a>
-   </div>
-   <div class="plat"><span>Windows</span><span>Mac</span><span>Android</span><span>iPhone</span></div>
-  </div>
-  <!-- live app mock -->
-  <div class="device" aria-label="demo">
-   <div class="app">
-    <div class="ah"><img src="img/icon.svg" alt=""><b>miron1126mess</b></div>
-    <div class="apiv"><span class="on"><span class="ru">все</span><span class="en">all</span></span><span><span class="ru">непрочитанные</span><span class="en">unread</span></span><span><span class="ru">группы</span><span class="en">groups</span></span></div>
-    <ul class="list" id="list"></ul>
-    <div class="abar"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-    <button class="fab" tabindex="-1">+</button>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- TRY IT -->
-<section class="sec" id="chat">
- <div class="wrap two">
-  <div>
-   <h2><span class="ru">попробовать</span><span class="en">try it</span></h2>
-   <p class="lead"><span class="ru">Это демо прямо на сайте: напиши что-нибудь Фоне, кинь стикер или спроси «что умеешь?». Ничего никуда не отправляется.</span><span class="en">A demo right on the site: write something to Fonya, send a sticker or ask “what can you do?”. Nothing is sent anywhere.</span></p>
-   <div class="stickers" id="stickers"><button>👋</button><button>😂</button><button>🔥</button><button>☕</button><button>🐈</button><button>🤖</button><button>🎮</button><button>❤️</button></div>
-  </div>
-  <div class="chat">
-   <div class="ch"><span class="av" style="--c:#1aa0e0">Ф</span><div><b><span class="ru">Фоня</span><span class="en">Fonya</span></b><small id="status"><span class="ru">в сети</span><span class="en">online</span></small></div><button class="rb sm" id="callBtn" aria-label="call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></button></div>
-   <div class="msgs" id="msgs"></div>
-   <form class="send" id="send"><input id="inp" maxlength="200" autocomplete="off" placeholder="Сообщение…"><button class="rb blue" aria-label="send"><svg viewBox="0 0 24 24"><path d="M4 12 20 4l-4 16-4-7z"/></svg></button></form>
-  </div>
- </div>
-</section>
-
-<!-- FEATURES as live tiles -->
-<section class="sec alt" id="feat">
- <div class="wrap">
-  <h2><span class="ru">возможности</span><span class="en">features</span></h2>
-  <div class="tiles">
-   <div class="tile w2" style="--c:#1aa0e0"><b>💬</b><h3><span class="ru">чаты</span><span class="en">chats</span></h3><p class="ru">Личные сообщения, непрочитанные, поиск по всему.</p><p class="en">Direct messages, unread, search everything.</p></div>
-   <div class="tile" style="--c:#00a37a"><b>👥</b><h3><span class="ru">группы</span><span class="en">groups</span></h3></div>
-   <div class="tile" style="--c:#7a3df0"><b>📢</b><h3><span class="ru">каналы</span><span class="en">channels</span></h3></div>
-   <div class="tile" style="--c:#e0457b"><b>📞</b><h3><span class="ru">звонки</span><span class="en">calls</span></h3></div>
-   <div class="tile" style="--c:#f08a24"><b>🎙</b><h3><span class="ru">голосовые</span><span class="en">voice notes</span></h3></div>
-   <div class="tile w2" style="--c:#2d3a4a"><b>📰</b><h3><span class="ru">лента</span><span class="en">feed</span></h3><p class="ru">Посты и новости от людей и каналов.</p><p class="en">Posts and news from people and channels.</p></div>
-   <div class="tile" style="--c:#e3a21a"><b>😀</b><h3><span class="ru">стикеры</span><span class="en">stickers</span></h3></div>
-   <div class="tile" style="--c:#5a6270"><b>🌗</b><h3><span class="ru">темы</span><span class="en">themes</span></h3></div>
-   <div class="tile" style="--c:#c1004f"><b>🔔</b><h3><span class="ru">свои звуки</span><span class="en">custom sounds</span></h3></div>
-   <div class="tile" style="--c:#00aba9"><b>☁️</b><h3><span class="ru">облако</span><span class="en">cloud</span></h3></div>
-  </div>
- </div>
-</section>
-
-<!-- CALL -->
-<section class="sec" id="call">
- <div class="wrap two">
-  <div>
-   <h2><span class="ru">звонки</span><span class="en">calls</span></h2>
-   <p class="lead"><span class="ru">Голосовые звонки в один тап. Нажми на кнопку и послушай, как звонит мессенджер (звук включится).</span><span class="en">Voice calls in one tap. Press the button to hear how the messenger rings (sound on).</span></p>
-   <button class="mb" id="ring"><span class="ru">Позвонить Фоне</span><span class="en">Call Fonya</span></button>
-  </div>
-  <div class="callcard" id="callcard">
-   <div class="pulse"><span class="av big" style="--c:#1aa0e0">Ф</span></div>
-   <b><span class="ru">Фоня</span><span class="en">Fonya</span></b>
-   <small id="callState"><span class="ru">нажми «Позвонить»</span><span class="en">press “Call”</span></small>
-   <div class="cbtns"><span class="rb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><button class="rb red" id="hang" aria-label="hang up"><svg viewBox="0 0 24 24"><path d="M3 14c5-5 13-5 18 0l-2 3-4-1v-3a10 10 0 0 0-6 0v3l-4 1z"/></svg></button><span class="rb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12 0a4 4 0 0 1 0 6"/></svg></span></div>
-  </div>
- </div>
-</section>
-
-<!-- DOWNLOAD -->
-<section class="sec alt" id="get">
- <div class="wrap">
-  <h2><span class="ru">скачать</span><span class="en">download</span></h2>
-  <p class="lead"><span class="ru">Версия 2.1.0. Компьютер на Electron, телефон на Capacitor, аккаунты и сообщения в облаке.</span><span class="en">Version 2.1.0. Desktop on Electron, mobile on Capacitor, accounts and messages in the cloud.</span></p>
-  <div class="dl">
-   <a class="dlt" style="--c:#1aa0e0" href="https://github.com/miron11265282/miron1126mess/releases/latest"><b>Windows</b><span class="ru">установщик · 84 МБ</span><span class="en">installer · 84 MB</span></a>
-   <a class="dlt" style="--c:#2d3a4a" href="https://github.com/miron11265282/miron1126mess/releases/latest"><b>Mac</b><span class="ru">Intel и Apple M · ~100 МБ</span><span class="en">Intel and Apple M · ~100 MB</span></a>
-   <a class="dlt" style="--c:#00a37a" href="https://github.com/miron11265282/miron1126mess/releases/latest"><b>Android</b><span>APK · 14 MB</span></a>
-   <a class="dlt" style="--c:#7a3df0" href="https://github.com/miron11265282/miron1126mess/releases/latest"><b>iPhone</b><span class="ru">IPA · через AltStore</span><span class="en">IPA · via AltStore</span></a>
-  </div>
- </div>
-</section>
+<section class="ch" id="s0"><div class="tx"><h1>miron1126mess</h1><p>Мессенджер, который я написал сам. Чаты, группы, каналы, голосовые и звонки.</p><div class="btns"><a class="b dark" href="classic.html#chat">Попробовать в браузере</a><a class="b" href="https://github.com/miron11265282/miron1126mess">GitHub</a></div><div class="hint"><i></i>Прокрути вниз или жми стрелки на клавиатуре</div></div></section>
+<section class="ch" id="s1"><div class="tx"><h2>Пишешь, и он открывается</h2><p>Сообщение уходит, галочки синеют, собеседник уже печатает.</p><div class="facts"><span><b>4</b>платформы</span><span><b>2.1</b>версия</span></div></div></section>
+<section class="ch" id="s2"><div class="tx"><h2>Звонки</h2><p>Голосовые звонки прямо из чата, с таймером и кнопкой сброса.</p><div class="btns"><a class="b" href="classic.html#call">Позвонить в демо</a></div></div></section>
+<section class="ch" id="s3"><div class="tx"><img class="fb" src="img3d/mess-banner.jpg" alt="" loading="lazy"><h2>Каналы и лента</h2><p>Подписывайся на каналы, листай ленту и отправляй стикеры.</p></div></section>
+<section class="ch" id="s4"><div class="tx"><img class="fb" src="img3d/mess-desk.jpg" alt="" loading="lazy"><h2>На компьютере тоже</h2><p>Windows и Mac: те же чаты, только на большом экране.</p></div></section>
+<section class="end" id="s5"><h2>Напиши мне</h2><p class="endp">Демо работает прямо на сайте. Сборки лежат в GitHub.</p><div class="row"><a class="b dark" href="classic.html#chat">Попробовать</a><a class="b" href="https://github.com/miron11265282/miron1126mess">GitHub</a><a class="b" href="https://t.me/miron1126">Telegram</a></div></section>
 </main>
-
-<footer class="foot">
- <div class="wrap">
-  <div><b>miron1126mess</b> · miron1126 · <a href="https://t.me/miron1126">Telegram</a> · <a href="https://www.youtube.com/@Miron11265">YouTube</a> · <a href="https://github.com/miron11265282">GitHub</a></div>
-  <div class="dim"><span class="ru">Другие проекты</span><span class="en">More projects</span>: <a href="https://miron11265282.github.io/PhoneLogy-Miron1126/">PhoneLogy</a> · <a href="https://miron11265282.github.io/FlashLab-Miron1126/">Flash Lab</a> · <a href="https://miron11265282.github.io/TechShop-Miron1126/">TechShop</a> · <a href="https://miron11265282.github.io/TechVerse-Miron1126/">TechVerse</a> · <a href="https://miron11265282.github.io/Numerology-miron1126/"><span class="ru">Нумерология</span><span class="en">Numerology</span></a> · <a href="https://miron11265282.github.io/"><span class="ru">все</span><span class="en">all</span></a></div>
- </div>
-</footer>
-<script src="mess.js"></script>
+<footer>Сделано Miron1126. Все проекты: <a href="https://miron11265282.github.io/PhoneLogy-Miron1126/">PhoneLogy</a>, <a href="https://miron11265282.github.io/SignalLost-Miron1126/">Signal Lost</a>, <a href="https://miron11265282.github.io/FlashLab-Miron1126/">Flash Lab 7</a>, <a href="https://miron11265282.github.io/TechShop-Miron1126/">TechShop</a>, <a href="https://miron11265282.github.io/TechVerse-Miron1126/">TechVerse</a>, <a href="https://github.com/miron11265282/MironHub">Miron Hub</a>, <a href="https://miron11265282.github.io/mess/">miron1126mess</a>, <a href="https://miron11265282.github.io/Numerology-miron1126/">Нумерология</a>. <a href="https://t.me/miron1126">Telegram</a>, <a href="https://www.youtube.com/@Miron11265">YouTube</a>, <a href="https://github.com/miron11265282">GitHub</a>.</footer>
+<script>window.STORY=[{"s": "show", "id": "mess"}, {"s": "chat"}, {"s": "call"}, {"s": "show", "id": "mess-banner", "pose": "old"}, {"s": "pcshow", "id": "mess-desk"}, {"s": "end", "id": "mess"}];window.IMGDIR='img3d/';
+document.querySelectorAll('#rail button').forEach(function(b){b.onclick=function(){var s=document.querySelectorAll('.ch,.end')[+b.dataset.go];s&&s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});</script>
+<script src="3d-app.js"></script>
+<script type="module" src="3d-engine.js"></script>
 </body>
 </html>
