@@ -87,7 +87,7 @@ window.P=[
 (function(){var m=document.querySelector('main'),r=document.getElementById('rail'),h='';
 P.forEach(function(p,i){h+='<section class="ch pj" id="p'+i+'" data-i="'+i+'"><div class="tx"><h2>'+p.n+'</h2><p>'+p.t+'</p><div class="facts">'+p.f.map(function(f){return '<span><b>'+f[0]+'</b>'+f[1]+'</span>'}).join('')+'</div><div class="btns"><a class="b dark" href="'+p.dl+'">Скачать</a><a class="b" href="'+p.site+'">Открыть сайт</a></div></div></section>';
  var b=document.createElement('button');b.textContent=p.n;b.onclick=function(){document.getElementById('p'+i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};r.appendChild(b)});
-m.insertAdjacentHTML('beforeend',h+'<section class="end" id="end"><h2>Собрал обратно. Во что сыграешь?</h2><div class="row"><a class="b dark" href="https://t.me/miron1126">Новости в Telegram</a><a class="b" href="https://www.youtube.com/@Miron11265">YouTube</a><a class="b" href="https://github.com/miron11265282">GitHub</a><a class="b" href="../">Старая версия сайта</a></div></section>');
+m.insertAdjacentHTML('beforeend',h+'<section class="end" id="end"><h2>Собрал обратно. Во что сыграешь?</h2><div class="row"><a class="b dark" href="https://t.me/miron1126">Новости в Telegram</a><a class="b" href="https://www.youtube.com/@Miron11265">YouTube</a><a class="b" href="https://github.com/miron11265282">GitHub</a><a class="b" href="../">Все проекты</a></div></section>');
 })();
 </script>
 <script type="module" src="phone.js"></script>
