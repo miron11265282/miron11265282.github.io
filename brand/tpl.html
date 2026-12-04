@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="../studio.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--st-bg);font-family:var(--st-txt);color:var(--st-ink);overflow:hidden}
+#c{position:relative;overflow:hidden;background:linear-gradient(180deg,#EEF0F2,#E3E6EA)}
+.wm{position:absolute;left:-.03em;bottom:-.14em;font:800 1px/1 var(--st-disp);letter-spacing:-.05em;color:var(--st-wm);white-space:nowrap}
+.scr{position:absolute;border:12px solid #15171B;border-radius:20px;background:#15171B;object-fit:cover;box-shadow:0 50px 60px -40px rgba(21,23,27,.65);transform:perspective(1800px) rotateY(-12deg) rotateX(4deg)}
+.fl{position:absolute;height:90px;background:radial-gradient(closest-side,rgba(21,23,27,.3),transparent)}
+.tx{position:absolute;z-index:2}
+.k{font:600 1px var(--st-txt);color:var(--st-hot)}
+h1{font:800 1px/1 var(--st-disp);letter-spacing:-.045em}
+p{color:var(--st-ink2)}
+.pill{display:inline-block;background:#15171B;color:#fff;border-radius:999px;font-weight:600}
+.mark{position:absolute;background:#15171B;border-radius:22%;display:grid;place-items:center}
+.mark svg{width:72%;height:72%}
+.dot{position:absolute;border-radius:50%;background:var(--st-hot)}
+.by{position:absolute;font:800 1px var(--st-disp);letter-spacing:-.03em}
+</style></head><body><div id="c"></div>
+<script>
+const P={phonelogy:['PhoneLogy','Уютная мастерская по ремонту телефонов','#e07a3c'],flashlab:['Flash Lab 7','Прошивка смартфонов','#3f8fd2'],techshop:['TechShop','Ремонт компьютеров 1995–2026','#4bb08a'],techverse:['TechVerse','Кейсы с операционными системами','#d4a63a'],numerology:['Нумерология','Числа для Android и iPhone','#a77bd6'],mess:['miron1126mess','Свой мессенджер','#2fa3b5'],signallost:['Signal Lost','Детектив о стёртых данных','#e3a64a'],cooking:['CookingMiron1126','Уютная игра про бабушкино кафе','#d8402b'],hub:['Miron Hub','Все игры в одном окне','#F2700C']};
+const q=new URLSearchParams(location.search),t=q.get('t')||'yt',id=q.get('p')||'phonelogy',ver=q.get('v')||'',[nm,tag]=P[id]||P.phonelogy;
+const SZ={yt:[1280,720],post:[1280,720],banner:[1280,400],avatar:[800,800],mark:[1024,1024],og:[1200,630],tgbg:[1280,720]};
+const [W,H]=SZ[t];const c=document.getElementById('c');c.style.width=W+'px';c.style.height=H+'px';
+const M='<svg viewBox="0 0 64 64"><path d="M11 50V14h8.5L32 32.5 44.5 14H53v36h-9.5V30.5L32 46.5 20.5 30.5V50z" fill="#fff"/></svg>';
+function mark(x,y,s,dot=true){c.insertAdjacentHTML('beforeend',`<div class="mark" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px">${M}</div>`+(dot?`<div class="dot" style="left:${x+s*.78}px;top:${y+s*.06}px;width:${s*.16}px;height:${s*.16}px"></div>`:''));}
+const wm=(txt,fs,b=-.14)=>c.insertAdjacentHTML('beforeend',`<div class="wm" style="font-size:${fs}px;bottom:${b}em">${txt}</div>`);
+const scr=(x,y,w,h)=>c.insertAdjacentHTML('beforeend',`<img class="scr" src="shots/${id}.jpg" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><div class="fl" style="left:${x+w*.05}px;top:${y+h-20}px;width:${w*.9}px"></div>`);
+if(t==='mark'){c.style.background='transparent';mark(0,0,1024);}
+else if(t==='avatar'){wm('1126',520,-.1);mark(200,170,400);c.insertAdjacentHTML('beforeend',`<div class="by" style="left:0;right:0;text-align:center;top:630px;font-size:64px">miron1126</div>`);}
+else if(t==='banner'){wm(nm,300);scr(700,40,520,300);c.insertAdjacentHTML('beforeend',`<div class="tx" style="left:60px;top:90px;width:600px"><div class="k" style="font-size:22px;margin-bottom:12px">${ver?'Версия '+ver:tag}</div><h1 style="font-size:${nm.length>14?50:nm.length>10?60:76}px">${nm}</h1><p style="font-size:22px;margin-top:14px">${ver?tag:'Miron1126'}</p></div>`);}
+else if(t==='post'){wm(nm,340);scr(650,110,560,350);c.insertAdjacentHTML('beforeend',`<div class="tx" style="left:70px;top:150px;width:560px"><div class="k" style="font-size:26px;margin-bottom:16px">Вышла версия ${ver||'X.Y'}</div><h1 style="font-size:${nm.length>14?54:nm.length>10?64:84}px">${nm}</h1><p style="font-size:26px;margin:20px 0 30px">${tag}</p><span class="pill" style="font-size:22px;padding:14px 28px">Скачать на сайте</span></div>`);mark(70,600,64);}
+else {wm(nm,380);scr(600,90,620,390);c.insertAdjacentHTML('beforeend',`<div class="tx" style="left:70px;top:${t==='og'?170:190}px;width:540px"><h1 style="font-size:${nm.length>14?56:nm.length>10?68:96}px">${nm}</h1><p style="font-size:30px;margin-top:20px">${tag}</p></div>`);mark(70,60,72);}
+</script></body></html>
