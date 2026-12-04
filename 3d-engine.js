@@ -133,6 +133,22 @@ function cookPan(s,t){// s.flip 0..1 toss, s.stove 0..1 stove fade-in, s.fire 0.
  const sm=s.steam||0;steam.forEach(p=>{const a=(t*0.35+p.userData.o)%1;p.position.set(p.userData.x+Math.sin(t+p.userData.o*9)*0.06,0.12+a*1.1,p.userData.z);p.scale.setScalar(0.25+a*0.5);p.material.opacity=sm*0.3*Math.sin(Math.PI*a)})}
 
 
+/* ---------- dice (Miron1126Party) ---------- */
+const dice=new THREE.Group();stage.add(dice);dice.visible=false;
+const PIPS={1:[[.5,.5]],2:[[.27,.27],[.73,.73]],3:[[.27,.27],[.5,.5],[.73,.73]],4:[[.27,.27],[.73,.27],[.27,.73],[.73,.73]],5:[[.27,.27],[.73,.27],[.5,.5],[.27,.73],[.73,.73]],6:[[.27,.25],[.73,.25],[.27,.5],[.73,.5],[.27,.75],[.73,.75]]};
+const faceTex=n=>{const t=drawOnce(256,256,(c,w,h)=>{c.fillStyle='#F5F6F7';c.fillRect(0,0,w,h);c.fillStyle=n===1?'#F2700C':'#15171B';PIPS[n].forEach(([x,y])=>{c.beginPath();c.arc(x*w,y*h,n===1?34:23,0,7);c.fill()})});t.colorSpace=THREE.SRGBColorSpace;return t};
+const FACE={};[1,2,3,4,5,6].forEach(n=>FACE[n]=new THREE.MeshPhysicalMaterial({map:faceTex(n),roughness:.32,clearcoat:.6,clearcoatRoughness:.3}));
+// box face order: +x,-x,+y,-y,+z,-z; top (+y) is what the throw lands on
+const mkDie=o=>{const m=new THREE.Mesh(new RoundedBoxGeometry(0.5,0.5,0.5,5,0.09),o.map(n=>FACE[n]));dice.add(m);return m};
+const dieA=mkDie([2,5,6,1,3,4]),dieB=mkDie([1,6,5,2,4,3]);
+const DIE=[{m:dieA,x:-0.36,z:0.12,ry:0.5,w:-1,sp:[2,1,1]},{m:dieB,x:0.36,z:-0.12,ry:-0.35,w:1,sp:[-1,2,1]}];
+function rollDice(s,t){// s.roll 0..1: dice jump up spinning and land (whole turns, so start and end match); window.__rollT replays it
+ const rt=window.__rollT?cl((performance.now()-window.__rollT)/1300):1,r=rt<1?rt:(s.roll||0);
+ DIE.forEach((d,i)=>{const u=cl(r*1.1-i*0.1),e=1-Math.pow(1-u,2.2),left=1-e;
+  const h=u<0.62?Math.sin(Math.PI*u/0.62)*1.05:Math.abs(Math.sin(Math.PI*(u-0.62)/0.19))*0.16*(1-u)/0.38;
+  d.m.position.set(d.x+Math.sin(Math.PI*u)*0.22*d.w,-0.57+h,d.z);
+  d.m.rotation.set(d.sp[0]*Math.PI*2*left,d.ry+d.sp[1]*Math.PI*2*left,d.sp[2]*Math.PI*2*left)})}
+
 /* ---------- screens ---------- */
 const fast=canvas(1260,600),boot=canvas(1024,768),reel=canvas(1260,600),chat=canvas(1260,600),numc=canvas(1260,600),gl=canvas(1260,600),hub=canvas(1260,600);
 const OS=[["MS-DOS 1.25",1982,"l"],["Windows 98",1998,"u"],["Windows 10",2015,"u"],["Mac System 6",1988,"e"],["OS X El Capitan",2015,"u"],["iOS 5",2011,"r"],["Android 1.5 Cupcake",2009,"e"],["Android 12",2021,"c"],["Tizen",2018,"r"],["EMUI 5",2016,"c"],["ColorOS 13",2022,"c"],["Nothing OS 3.0",2024,"r"],["CyanogenMod 11",2013,"u"],["LineageOS 18.1",2021,"c"],["Firefox OS",2013,"e"],["Ubuntu 4.10",2004,"e"],["Debian 13",2025,"u"],["Zorin OS 17",2023,"c"],["FydeOS",2018,"r"],["HP-UX 11i",2000,"l"],["RISC OS 5",2002,"e"],["Palm webOS",2009,"e"],["KaiOS 2.5",2017,"r"],["Solaris 2.6",1997,"l"]];
@@ -212,8 +228,8 @@ function sample(root){root.updateMatrixWorld(true);const inv=stage.matrixWorld.c
 function morph(m,A,B){cubes.visible=m>0&&m<1;if(!cubes.visible)return;for(let i=0;i<NC;i++){const c=cr[i],u=cl((m-c.d)/0.65),e=ease(u);dummy.position.lerpVectors(A[i],B[i],e);dummy.position.y+=Math.sin(Math.PI*e)*c.h;dummy.position.x+=Math.sin(Math.PI*e)*Math.sin(c.r)*0.25;dummy.rotation.set(c.r+e*c.sp,c.r*2+e*c.sp,0);dummy.scale.setScalar(c.s*(0.35+0.9*Math.sin(Math.PI*u)));dummy.updateMatrix();cubes.setMatrixAt(i,dummy.matrix)}cubes.instanceMatrix.needsUpdate=true}
 
 /* ---------- states ---------- */
-const POSE={front:{p:[0,0,0],r:[0.16,-0.32,-0.08],s:1.08},expl:{p:[-0.1,0,0],r:[0.42,-1.02,-0.12],s:0.92},mat:{p:[0,-0.1,0],r:[-1.05,0,0.05],s:1.05},spin:{p:[0,0,0],r:[0.12,0,0],s:1},chat:{p:[0,0.02,0],r:[0.08,-0.28,Math.PI/2],s:0.92},num:{p:[-0.55,0,0],r:[0.1,0.32,Math.PI/2],s:0.8},old:{p:[0,0,0],r:[0.5,0.45,0.12],s:1},end:{p:[0,0,0],r:[0.16,-0.4,-0.08],s:1},pc:{p:[0,0,0],r:[0.08,-0.42,0],s:0.82},pcface:{p:[0,0,0],r:[0,0,0],s:0.82},pan:{p:[0,-0.1,0],r:[0.62,-0.35,0.04],s:0.95},stove:{p:[-0.12,0.12,0],r:[0.5,-0.5,0.02],s:0.66},plate:{p:[0.12,0.1,0],r:[0.55,-0.2,0.02],s:0.6}};
-const base=(o,pose)=>({obj:o,p:[...POSE[pose].p],r:[...POSE[pose].r],s:POSE[pose].s,e:0,mat:0,cab:0,zoom:0,dig:0,spin:0,flip:0,stove:0,fire:0,stack:0,steam:0,key:o+pose});
+const POSE={dice:{p:[0,0.05,0],r:[0.38,-0.3,0],s:1.15},front:{p:[0,0,0],r:[0.16,-0.32,-0.08],s:1.08},expl:{p:[-0.1,0,0],r:[0.42,-1.02,-0.12],s:0.92},mat:{p:[0,-0.1,0],r:[-1.05,0,0.05],s:1.05},spin:{p:[0,0,0],r:[0.12,0,0],s:1},chat:{p:[0,0.02,0],r:[0.08,-0.28,Math.PI/2],s:0.92},num:{p:[-0.55,0,0],r:[0.1,0.32,Math.PI/2],s:0.8},old:{p:[0,0,0],r:[0.5,0.45,0.12],s:1},end:{p:[0,0,0],r:[0.16,-0.4,-0.08],s:1},pc:{p:[0,0,0],r:[0.08,-0.42,0],s:0.82},pcface:{p:[0,0,0],r:[0,0,0],s:0.82},pan:{p:[0,-0.1,0],r:[0.62,-0.35,0.04],s:0.95},stove:{p:[-0.12,0.12,0],r:[0.5,-0.5,0.02],s:0.66},plate:{p:[0.12,0.1,0],r:[0.55,-0.2,0.02],s:0.6}};
+const base=(o,pose)=>({obj:o,p:[...POSE[pose].p],r:[...POSE[pose].r],s:POSE[pose].s,e:0,mat:0,cab:0,zoom:0,dig:0,spin:0,flip:0,stove:0,fire:0,stack:0,steam:0,roll:0,key:o+pose});
 /* page widgets draw into window.WCANVAS and set window.WDIRTY=1; engine shows it on the monitor (pcw) or phone (phw) */
 const WT={};function wtex(ph){const c=window.WCANVAS;if(!c)return null;
  if(!WT.m){WT.m=new THREE.CanvasTexture(c);WT.m.colorSpace=THREE.SRGBColorSpace;WT.m.anisotropy=8;if(c.height>c.width){WT.po=document.createElement('canvas');WT.po.width=1260;WT.po.height=600}WT.p=new THREE.CanvasTexture(WT.po||c);WT.p.colorSpace=THREE.SRGBColorSpace;WT.p.anisotropy=8;window.WDIRTY=1}
@@ -234,6 +250,7 @@ const ST={
  pan:(q,a)=>{const s=base('pan','pan');s.flip=a.still?0:cl((q-0.3)/0.4);s.steam=0.6;return s},
  stove:(q,a)=>{const s=base('pan','stove');s.stove=1;s.fire=ease(cl((q-0.15)/0.3));s.steam=s.fire;s.flip=cl((q-0.6)/0.3);return s},
  plate:(q,a)=>{const s=base('pan','plate');s.stove=1;s.fire=1;s.steam=1;s.stack=cl(0.15+q*1.1);return s},
+ dice:(q,a)=>{const s=base('dice','dice');s.roll=a.still?1:cl((q-0.42)/0.45);return s},
  pcw:(q,a)=>{const s=base('pc','pc');s.mon=()=>wtex(0)||shot(a.id||'ts-desk');return s},
  phw:(q,a)=>{const s=base('phone',a.pose||'front');s.scr=()=>wtex(1)||shot(a.id);return s},
  pcshow:(q,a)=>{const s=base('pc','pc');s.mon=()=>shot(a.id);return s},
@@ -243,12 +260,13 @@ const ST={
 const STORY=window.STORY;
 const specAt=(k,q)=>{const a=STORY[Math.max(0,Math.min(STORY.length-1,k))];return ST[a.s](q,a)};
 const SAMP={};
-const OBJ={phone:ph,pc:pc,pan:pan};
+const OBJ={phone:ph,pc:pc,pan:pan,dice:dice};
 function apply(s,t){const o=OBJ[s.obj];o.position.set(...s.p);o.rotation.set(...s.r);if(s.spin)o.rotation.y+=Math.sin(t*0.9)*0.6;o.scale.setScalar(s.s);
  if(s.obj==='phone'){layers.forEach(([m,z,sp])=>m.position.z=z+sp*s.e);mat.material.opacity=s.mat;mat.visible=s.mat>0.01;cable.visible=s.cab>0.01;cable.scale.x=Math.max(s.cab,0.001);cable.position.set(W/2+0.01+(1-s.cab)*0.6,0,0)}
- if(s.obj==='pan')cookPan(s,t)}
-function samp(s){if(SAMP[s.key])return SAMP[s.key];const z={...s,spin:0,e:0,mat:0,cab:0};apply(z,0);stage.updateMatrixWorld(true);const o=OBJ[z.obj],v=o.visible;o.visible=true;const r=SAMP[s.key]=sample(o);o.visible=v;return r}
-function mix(a,b,u){const s={...b};s.p=a.p.map((v,i)=>lerp(v,b.p[i],u));s.r=a.r.map((v,i)=>lerp(v,b.r[i],u));s.s=lerp(a.s,b.s,u);['e','mat','cab','zoom','dig','flip','stove','fire','stack','steam'].forEach(k=>s[k]=lerp(a[k],b[k],u));return s}
+ if(s.obj==='pan')cookPan(s,t);
+ if(s.obj==='dice')rollDice(s,t)}
+function samp(s){if(SAMP[s.key])return SAMP[s.key];const z={...s,spin:0,e:0,mat:0,cab:0,roll:1};apply(z,0);stage.updateMatrixWorld(true);const o=OBJ[z.obj],v=o.visible;o.visible=true;const r=SAMP[s.key]=sample(o);o.visible=v;return r}
+function mix(a,b,u){const s={...b};s.p=a.p.map((v,i)=>lerp(v,b.p[i],u));s.r=a.r.map((v,i)=>lerp(v,b.r[i],u));s.s=lerp(a.s,b.s,u);['e','mat','cab','zoom','dig','flip','stove','fire','stack','steam','roll'].forEach(k=>s[k]=lerp(a[k],b[k],u));return s}
 
 /* ---------- loop ---------- */
 let sp=0,tsp=0,mx=0,my=0,mobile=false;
@@ -273,7 +291,7 @@ function loop(now){const t=now*0.001;
  let vis=cur.obj,m=1;
  if(prev.obj!==cur.obj&&k>0){m=cl((q-0.04)/0.46);const A=samp(prev),B=samp(specAt(k,0));if(m<0.1){cur=prev}vis=(m<0.1||m>0.9)?cur.obj:'';morph(m,A,B)}
  else{cubes.visible=false;const u=ease(cl(q/0.25));if(k>0&&u<1)cur=mix(prev,cur,u)}
- ph.visible=vis==='phone';pc.visible=vis==='pc';pan.visible=vis==='pan';
+ ph.visible=vis==='phone';pc.visible=vis==='pc';pan.visible=vis==='pan';dice.visible=vis==='dice';
  apply(cur,t);
  if(cur.obj==='phone'&&cur.scr)scrM.map=cur.scr(t);
  if(cur.obj==='pc'&&cur.mon)monM.map=cur.mon(t);
