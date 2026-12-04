@@ -1,0 +1,26 @@
+/* Стиль «Студия» Miron1126: один файл цветов и шрифтов для сайтов, Hub и игр.
+   Подключение: <link rel="stylesheet" href="https://miron11265282.github.io/studio.css"> */
+@import url(https://miron11265282.github.io/f/fonts.css);
+:root{
+  --st-bg:#E7E9EC;      /* стол */
+  --st-bg2:#DDE0E4;
+  --st-card:#F5F6F7;    /* плашки */
+  --st-ink:#15171B;     /* текст и чёрные капсулы */
+  --st-ink2:#2E333A;
+  --st-soft:#5F6670;    /* второй текст */
+  --st-line:#C9CDD3;
+  --st-hot:#F2700C;     /* фирменный оранжевый, один на экран */
+  --st-night:#1C1E22;   /* «Студия ночью» */
+  --st-disp:'Unbounded','Golos Text',system-ui,sans-serif;
+  --st-txt:'Golos Text',system-ui,sans-serif;
+  --st-r-big:28px;--st-r-card:20px;--st-r-shot:16px;--st-r-pill:999px;
+  --st-floor:0 26px 30px -24px rgba(21,23,27,.45);  /* тень на полу */
+  --st-wm:rgba(21,23,27,.055);                        /* огромное бледное слово */
+}
+.st-h{font:800 clamp(32px,5vw,72px)/1.02 var(--st-disp);letter-spacing:-.045em;color:var(--st-ink)}
+.st-btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--st-ink);background:var(--st-ink);color:#fff;font:600 15px var(--st-txt);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.st-btn:hover{background:var(--st-hot);border-color:var(--st-hot)}
+.st-btn.alt{background:transparent;color:var(--st-ink)}
+.st-btn.alt:hover{background:var(--st-ink);color:#fff;border-color:var(--st-ink)}
+.st-wm{font:800 clamp(100px,18vw,280px)/.8 var(--st-disp);letter-spacing:-.05em;color:var(--st-wm);white-space:nowrap;overflow:hidden;pointer-events:none;user-select:none}
+.st-screen{border:9px solid var(--st-ink);border-radius:var(--st-r-shot);background:var(--st-ink);box-shadow:0 40px 50px -34px rgba(21,23,27,.6)}
