@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+body{margin:0;background:transparent;font-family:'Golos Text'}.c{width:900px;height:740px;background:#E7E9EC;position:relative;overflow:hidden;border-radius:6px}
+.i{position:absolute;left:0;top:0;width:900px;height:520px;background-size:cover;background-position:center}
+.t{position:absolute;left:44px;right:44px;bottom:40px}h3{margin:0 0 10px;font:800 46px/1 Unbounded;letter-spacing:-.04em;color:#15171B}
+p{margin:0;font-size:22px;line-height:1.4;color:#2E333A;max-width:780px}small{display:inline-block;margin-top:16px;font-size:17px;font-weight:600;color:#15171B;border:2px solid #15171B;border-radius:999px;padding:6px 16px}
+.n{position:absolute;right:40px;top:30px;font:800 22px Unbounded;color:#F2700C}</style>
+<div id="w"></div><script>
+const D=[['pl','PhoneLogy','Мастерская по ремонту телефонов: разбираешь по слоям, ищешь поломку мультиметром и торгуешься с клиентом.','Windows, Mac, Linux, Android, браузер'],
+['sl','Signal Lost','Детектив про стёртые данные. Собираешь снимки по секторам со старых телефонов и узнаёшь, что случилось с Лизой.','Компьютер и браузер'],
+['fl','Flash Lab 7','Прошивка смартфонов и спасение «кирпичей». 654 модели, 609 прошивок и детективный режим.','Windows, Mac, Linux, Android'],
+['ts','TechShop','Ремонт компьютеров с 1995 по 2026 год: Windows, вирусы, сборка и свой компьютерный клуб.','Windows, Mac, Linux, Android, браузер'],
+['tv','TechVerse','Кейсы с операционными системами: 515 систем от MS-DOS до Windows 11, биржа и сборка ПК.','Windows, Android, браузер'],
+['hub','Miron Hub','Лаунчер всех моих игр. Ставит и обновляет их, а по Shift+Tab открывает чат поверх игры.','Windows, Mac, Linux'],
+['ms','miron1126mess','Свой мессенджер: чаты, группы, каналы, голосовые и звонки.','Windows, Mac, Android, iPhone'],
+['nm','Нумерология','Число дня, квадрат Пифагора, гороскопы, 98 тестов и 60 мини-игр.','Android, iPhone, браузер'],
+['ck','CookingMiron1126','Бабушкино кафе: подбрасываешь блины, варишь суп и кормишь гостей. 165 блюд, без таймеров.','Windows, Mac, Linux']];
+document.getElementById('w').innerHTML=D.map(d=>`<div class="c" id="${d[0]}"><div class="i" style="background-image:url(c_${d[0]}.png)"></div><div class="t"><h3>${d[1]}</h3><p>${d[2]}</p><small>${d[3]}</small></div></div>`).join('');
+</script>

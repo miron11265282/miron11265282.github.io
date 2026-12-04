@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://miron11265282.github.io/sitemap.xml
+Host: miron11265282.github.io
